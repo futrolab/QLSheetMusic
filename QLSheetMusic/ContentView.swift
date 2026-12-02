@@ -10,7 +10,7 @@ struct ContentView: View {
                     .foregroundStyle(.tint)
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("MusicXML Quick Look")
+                    Text("QLSheetMusic")
                         .font(.headline)
                     Text("Finder Spacebar preview for .musicxml, .mxl, and .mscz files")
                         .font(.subheadline)

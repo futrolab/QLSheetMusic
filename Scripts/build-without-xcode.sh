@@ -3,11 +3,11 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD_DIR="${ROOT_DIR}/build"
-APP_NAME="MusicXMLQuickLook"
-EXT_NAME="MusicXMLPreviewExtension"
+APP_NAME="QLSheetMusic"
+EXT_NAME="QLSheetMusicPreviewExtension"
 APP_BUNDLE="${BUILD_DIR}/${APP_NAME}.app"
 EXT_BUNDLE="${APP_BUNDLE}/Contents/PlugIns/${EXT_NAME}.appex"
-OSMD_SRC="${ROOT_DIR}/MusicXMLPreviewExtension/Resources/opensheetmusicdisplay.min.js"
+OSMD_SRC="${ROOT_DIR}/QLSheetMusicPreviewExtension/Resources/opensheetmusicdisplay.min.js"
 OSMD_BUNDLED="${EXT_BUNDLE}/Contents/Resources/opensheetmusicdisplay.min.js"
 OSMD_CACHE="${BUILD_DIR}/.cached-opensheetmusicdisplay.min.js"
 OSMD_VERSION="${OSMD_VERSION:-3.0.0}"
@@ -89,18 +89,18 @@ swiftc \
   -framework QuickLookUI \
   -framework WebKit \
   -Xlinker -e -Xlinker _NSExtensionMain \
-  "${ROOT_DIR}/MusicXMLPreviewExtension/MXLArchive.swift" \
-  "${ROOT_DIR}/MusicXMLPreviewExtension/PreviewViewController.swift" \
+  "${ROOT_DIR}/QLSheetMusicPreviewExtension/MXLArchive.swift" \
+  "${ROOT_DIR}/QLSheetMusicPreviewExtension/PreviewViewController.swift" \
   -o "${EXT_BUNDLE}/Contents/MacOS/${EXT_NAME}"
 
-cp "${ROOT_DIR}/MusicXMLPreviewExtension/Resources/index.html" "${EXT_BUNDLE}/Contents/Resources/"
+cp "${ROOT_DIR}/QLSheetMusicPreviewExtension/Resources/index.html" "${EXT_BUNDLE}/Contents/Resources/"
 mv "${OSMD_CACHE}" "${EXT_BUNDLE}/Contents/Resources/opensheetmusicdisplay.min.js"
 
 render_plist \
-  "${ROOT_DIR}/MusicXMLPreviewExtension/Info.plist" \
+  "${ROOT_DIR}/QLSheetMusicPreviewExtension/Info.plist" \
   "${EXT_BUNDLE}/Contents/Info.plist" \
   "${EXT_NAME}" \
-  "${BUNDLE_ID_PREFIX}.MusicXMLQuickLook.PreviewExtension" \
+  "${BUNDLE_ID_PREFIX}.QLSheetMusic.PreviewExtension" \
   "${EXT_NAME}" \
   "${EXT_NAME}"
 
@@ -114,25 +114,25 @@ swiftc \
   -module-name "${APP_NAME}" \
   -framework AppKit \
   -framework SwiftUI \
-  "${ROOT_DIR}/MusicXMLQuickLook/MusicXMLQuickLookApp.swift" \
-  "${ROOT_DIR}/MusicXMLQuickLook/ContentView.swift" \
+  "${ROOT_DIR}/QLSheetMusic/QLSheetMusicApp.swift" \
+  "${ROOT_DIR}/QLSheetMusic/ContentView.swift" \
   -o "${APP_BUNDLE}/Contents/MacOS/${APP_NAME}"
 
 render_plist \
-  "${ROOT_DIR}/MusicXMLQuickLook/Info.plist" \
+  "${ROOT_DIR}/QLSheetMusic/Info.plist" \
   "${APP_BUNDLE}/Contents/Info.plist" \
   "${APP_NAME}" \
-  "${BUNDLE_ID_PREFIX}.MusicXMLQuickLook" \
+  "${BUNDLE_ID_PREFIX}.QLSheetMusic" \
   "${APP_NAME}" \
   "${APP_NAME}"
 
 echo "[3/4] Ad-hoc signing extension and host app..."
 codesign --force --sign - \
-  --entitlements "${ROOT_DIR}/MusicXMLPreviewExtension/MusicXMLPreviewExtension.entitlements" \
+  --entitlements "${ROOT_DIR}/QLSheetMusicPreviewExtension/QLSheetMusicPreviewExtension.entitlements" \
   "${EXT_BUNDLE}"
 
 codesign --force --sign - \
-  --entitlements "${ROOT_DIR}/MusicXMLQuickLook/MusicXMLQuickLook.entitlements" \
+  --entitlements "${ROOT_DIR}/QLSheetMusic/QLSheetMusic.entitlements" \
   "${APP_BUNDLE}"
 
 echo "[4/4] Verifying code signatures..."

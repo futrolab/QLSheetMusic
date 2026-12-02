@@ -4,4 +4,4 @@ build/
 *.xcworkspace
 xcuserdata/
 node_modules/
-MusicXMLPreviewExtension/Resources/opensheetmusicdisplay.min.js
+QLSheetMusicPreviewExtension/Resources/opensheetmusicdisplay.min.js

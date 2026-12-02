@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct MusicXMLQuickLookApp: App {
+struct QLSheetMusicApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()

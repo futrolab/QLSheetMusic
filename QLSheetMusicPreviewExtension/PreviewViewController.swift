@@ -98,7 +98,7 @@ final class PreviewViewController: NSViewController, QLPreviewingController, WKN
 
         guard let htmlURL else {
             completion(NSError(
-                domain: "MusicXMLPreviewExtension",
+                domain: "QLSheetMusicPreviewExtension",
                 code: 1,
                 userInfo: [NSLocalizedDescriptionKey: "Missing index.html in extension resources."]
             ))
